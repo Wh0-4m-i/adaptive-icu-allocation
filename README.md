@@ -100,5 +100,4 @@ finite, the replay is deterministic, and the pipeline end to end works (about 15
 
 ## License and citation
 
-Code: MIT ([LICENSE](LICENSE)). Please cite the paper: IEEE Access, 2026, [doi:10.1109/ACCESS.2026.3758579](https://doi.org/10.1109/ACCESS.2026.3758579) (see [CITATION.cff](CITATION.cff)). Questions:
-Wuttipong Kumwilaisak (corresponding author), wuttipong.kum@kmutt.ac.th.
+Code: MIT ([LICENSE](LICENSE)). Please cite the paper: IEEE Access, 2026, [doi:10.1109/ACCESS.2026.3758579](https://doi.org/10.1109/ACCESS.2026.3758579) (see [CITATION.cff](CITATION.cff)).
