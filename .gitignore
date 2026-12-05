@@ -3,8 +3,8 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 # Never commit credentialed-data derivatives (PhysioNet data use agreement)
-data/
-results/
+/data/
+/results/
 *.npz
 *.npy
 *.ckpt
