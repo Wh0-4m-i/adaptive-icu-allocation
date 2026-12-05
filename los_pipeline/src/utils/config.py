@@ -36,9 +36,7 @@ class PreprocessingConfig:
     target: str = "none"
 
     clip_target: bool = False
-    clip_target_min: float = 0.0
-    # clip_target_max: float = 60.0
-    clip_target_max: Optional[float] = None 
+    clip_target_max: Optional[float] = None
 
     eval_use_original_target: bool = True
 
@@ -50,31 +48,29 @@ class PreprocessingConfig:
 
 @dataclass
 class TrainingConfig:
-    loss: str = "mse"
+    loss: str = "mae"
     huber_delta: float = 1.0
     quantiles: List[float] = field(default_factory=list)
     use_crps: bool = False
     moe_top_k: int = 2
-    save_quantiles: bool = True
-    load_balance_alpha: float = 0.01
+    load_balance_alpha: float = 0.1
     k_folds: int = 0
-# --- add trainer-related knobs (safe defaults) ---
-    max_epochs: int = 100
-    patience: int = 15
-    min_delta: float = 1e-4
-    batch_size: int = 32
-    learning_rate: float = 1e-4
-    weight_decay: float = 1e-5
+    max_epochs: int = 200
+    patience: int = 50
+    min_delta: float = 3e-4
+    batch_size: int = 128
+    learning_rate: float = 3e-4
+    weight_decay: float = 5e-5
     gradient_clip: float = 1.0
     amp: bool = True
     quantile_weight: float = 1.0
     crps_weight: float = 1.0
-    # model architecture overrides
+    # model architecture (paper Table 2)
     dropout: float = 0.1
     num_experts: int = 4
-    d_model: int = 192
-    num_layers: int = 3
-    expert_hidden_dim: int = 256
+    d_model: int = 128
+    num_layers: int = 2
+    expert_hidden_dim: int = 128
 
     def __post_init__(self) -> None:
         normalized_loss = self.loss.lower()
@@ -95,7 +91,6 @@ class TrainingConfig:
         self.moe_top_k = max(1, int(self.moe_top_k))
         self.load_balance_alpha = float(self.load_balance_alpha)
         self.k_folds = max(0, int(self.k_folds))
-        self.save_quantiles = bool(self.save_quantiles)
 
 
 @dataclass

@@ -41,16 +41,23 @@ from sklearn.model_selection import KFold
 from torch.utils.data import DataLoader
 
 
+def _config_seed(name: str) -> int:
+    """random_state of the production split, read from the dataset's LOS config (single source of truth)."""
+    import yaml
+    with open(REPO / "configs" / f"los_config_{name}.yaml", encoding="utf-8") as f:
+        return int(yaml.safe_load(f)["random_state"])
+
+
 DATASETS = {
     # tag: (artifacts dir of the production run, csv, random_state of the production split)
     "mimic4": (LOS_ARTIFACTS["mimic4"],
-               DATA_ROOT / "mimic-iv/(14) df_mimic_iv_model_regression.csv", 42),
+               DATA_ROOT / "mimic-iv/(14) df_mimic_iv_model_regression.csv", _config_seed("mimiciv")),
     "mimic3": (LOS_ARTIFACTS["mimic3"],
-               DATA_ROOT / "mimic-iii/Regression/(9) df_mimic_iii_regression_model.csv", 256),
+               DATA_ROOT / "mimic-iii/Regression/(9) df_mimic_iii_regression_model.csv", _config_seed("mimiciii")),
     # eICU is not replayed through allocation; it is run only so the LOS table (all three
     # datasets) uses one protocol. Static/dynamic columns are auto-detected from the CSV.
     "eicu": (LOS_ARTIFACTS["eicu"],
-             DATA_ROOT / "eicu/(10) df_eicu_model_regression.csv", 256),
+             DATA_ROOT / "eicu/(10) df_eicu_model_regression.csv", _config_seed("eICU")),
 }
 
 sys.path.insert(0, str(LOS_PKG))

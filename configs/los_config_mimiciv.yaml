@@ -1,36 +1,29 @@
-# LOS model configuration for mimic4 (CSDI imputer + Transformer-MoE). Hyperparameters follow paper Table 2; loss is MAE on untransformed LOS (days).
+# LOS model configuration for MIMIC-IV (CSDI imputer + Transformer-MoE).
+# Hyperparameters follow paper Table 2; loss is MAE on untransformed LOS (days).
 # Used by: python los_pipeline/run_pipeline.py --config <this file> --dataset mimic4
-dataset: mimic4
+# Keys omitted here take the defaults in los_pipeline/src/utils/config.py (CRPS/quantile heads off, no inner cross-validation).
 imputer:
   ckpt: results/mimic4_run/imputer/csdi.ckpt
+predictor:
+  ckpt: results/mimic4_run/predictor/model.ckpt
 paths:
   data_mimic_eicu: data/eicu/(10) df_eicu_model_regression.csv
   data_mimic_iii: data/mimic-iii/Regression/(9) df_mimic_iii_regression_model.csv
   data_mimic_iv: data/mimic-iv/(14) df_mimic_iv_model_regression.csv
   out_dir: results/los
-predictor:
-  ckpt: results/mimic4_run/predictor/model.ckpt
 preprocessing:
-  clip_target: false
-  clip_target_max: null
-  clip_target_min: 0.0
-  eval_use_original_target: true
   scaler: robust
-  target: none   # LOS in days, no log transform (paper Appendix A-D, Appendix B)
+  target: none   # LOS in days, no log transform
 profiling:
-  enable: true
-  top_k_features: 30
-random_state: 42
+  top_k_features: 30   # SHAP / counterfactual feature count; does not change the model inputs
+random_state: 256
 training:
   amp: true
   batch_size: 128
-  crps_weight: 0.2
   d_model: 128
   dropout: 0.1
   expert_hidden_dim: 128
   gradient_clip: 1.0
-  huber_delta: 0.25
-  k_folds: 0
   learning_rate: 0.0003
   load_balance_alpha: 0.1
   loss: mae
@@ -40,8 +33,4 @@ training:
   num_experts: 4
   num_layers: 2
   patience: 50
-  quantile_weight: 0.3
-  quantiles: []
-  save_quantiles: false
-  use_crps: false
-  weight_decay: 5.0e-05
+  weight_decay: 5e-05

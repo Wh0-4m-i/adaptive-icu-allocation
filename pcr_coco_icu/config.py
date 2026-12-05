@@ -28,7 +28,6 @@ class ShadowPriceConfig:
 class FairnessConfig:
     """Fairness knobs used by ops penalty and metrics."""
 
-    group_target_share: Dict[str, float] = field(default_factory=dict)
     fairness_weight: float = 0.05
 
 
@@ -37,7 +36,6 @@ class OpsConfig:
     """Operational penalty configuration."""
 
     nurse_ratio_target: float = 0.25
-    transfer_risk_weight: float = 0.05
     fairness: FairnessConfig = field(default_factory=FairnessConfig)
 
 

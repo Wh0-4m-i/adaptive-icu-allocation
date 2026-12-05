@@ -21,6 +21,9 @@ Set `PCR_LOS_ARTIFACTS_MIMIC4` to the produced `.../artifacts` directory (impute
 Hyperparameters are in `configs/los_config_*.yaml` and follow paper Table 2 for all three datasets
 (d_model 128, 8 heads, 2 layers, 4 experts, expert width 128, top-k 2, dropout 0.1, AdamW lr 3e-4,
 weight decay 5e-5, batch 128, up to 200 epochs, patience 50, FP16, MAE loss on LOS in days).
+The three configs differ only in file names and output paths; every key in them is read by the pipeline.
+`random_state` (256) sets the train/validation/test split of the imputer and predictor run, and `scripts/kfold_oof_los.py`
+reads the same value from the config, so retrain with these configs before running the out-of-fold step.
 
 ## 2. Out-of-fold LOS and fold assignment (5 stay-level folds, seed 42)
 ```bash
