@@ -1,4 +1,4 @@
-# LOS model configuration for mimic3 (CSDI imputer + Transformer-MoE). Values follow paper Table 'impl_hparams'.
+# LOS model configuration for mimic3 (CSDI imputer + Transformer-MoE). Hyperparameters follow paper Table 2; loss is MAE on untransformed LOS (days).
 # Used by: python los_pipeline/run_pipeline.py --config <this file> --dataset mimic3
 dataset: mimic3
 imputer:
@@ -16,7 +16,7 @@ preprocessing:
   clip_target_min: 0.0
   eval_use_original_target: true
   scaler: robust
-  target: log1p
+  target: none   # LOS in days, no log transform (paper Appendix A-D, Appendix B)
 profiling:
   enable: true
   top_k_features: 30

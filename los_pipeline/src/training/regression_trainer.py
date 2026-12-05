@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
+import copy
 import warnings
 
 import numpy as np
@@ -274,7 +275,7 @@ class RegressionTrainer:
             if val_point + self.config.min_delta < best_val_point_loss:
                 best_val_point_loss = val_point
                 epochs_no_improve = 0
-                best_state = self.model.state_dict()
+                best_state = copy.deepcopy(self.model.state_dict())  # snapshot: state_dict() aliases live tensors
             else:
                 epochs_no_improve += 1
 
