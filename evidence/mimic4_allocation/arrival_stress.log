@@ -1,0 +1,13 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+==============================================================================
+ARRIVAL-PROFILE STRESS TEST (bed=0.5, 30 seeds x 5 sched)
+==============================================================================
+
+[empirical] n=150 paired obs
+  CS-4h: PCR-COCO=19.76%  PCR-First=16.44%  diff=+3.32pp [95% CI +3.06,+3.60]  d=+1.95  p=0.00005
+  Throughput: PCR-COCO=2.576/h  PCR-First=2.587/h  diff=-0.011/h  TOST margin=+-0.129  equivalent=True  p_tost=0.0000
+
+[uniform] n=150 paired obs
+  CS-4h: PCR-COCO=17.64%  PCR-First=14.42%  diff=+3.22pp [95% CI +3.01,+3.44]  d=+2.42  p=0.00005
+  Throughput: PCR-COCO=2.589/h  PCR-First=2.599/h  diff=-0.010/h  TOST margin=+-0.130  equivalent=True  p_tost=0.0000

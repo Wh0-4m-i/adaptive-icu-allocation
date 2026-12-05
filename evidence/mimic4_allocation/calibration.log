@@ -1,0 +1,4 @@
+[oof-proxy] mortality proxy strict OOF over 60371 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.750 Brier=0.084
+n=60371 mortality_rate=10.4%
+AUROC=0.750  AUPRC=0.288  Brier=0.084  (baseline AUPRC=prevalence=0.104)
+saved calibration plot

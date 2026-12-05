@@ -20,6 +20,9 @@ export PCR_RESIDUAL_LOS=1 PCR_RESIDUAL_OPTION=A PCR_RESIDUAL_TDEC_H=24 PCR_RESID
 step unseen_schedules python $S/run_p5_unseen.py
 step stationary_heavy python $S/run_trace_ablation.py --family "" --stress high --bed-scale 0.45 --seeds 30
 step timeliness       python $S/run_timeliness_probe_residual.py
+step arrival_stress   python $S/run_arrival_stress.py
+step los_rank         python $S/check_los_rank.py
+(export PCR_RESIDUAL_OPTION=B; step calibration python $S/run_p4_calibration.py)   # full 60,371-stay cohort
 PCR_TRACE_PRED_LOS=$OOF/mimic3_rawL1_oof_los.csv PCR_TRACE_OOF_FOLDS=$OOF/mimic3_fold_assignment.csv \
   step mimic3_bed055 python $S/run_trace_mimic3.py --beds 0.55 --seeds 30
 # full-LOS occupancy convention (residual-LOS switched off)

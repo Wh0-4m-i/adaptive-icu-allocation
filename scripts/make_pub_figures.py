@@ -19,7 +19,7 @@ import numpy as np
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
-FIG = ROOT/'figures'/'Details'; FIG.mkdir(parents=True, exist_ok=True)
+FIG = RESULTS/'figures'; FIG.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
  'font.family':'serif','font.serif':['DejaVu Serif'],'font.size':9,

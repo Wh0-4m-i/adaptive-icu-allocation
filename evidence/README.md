@@ -14,3 +14,6 @@ Headline cross-check (`mimic4_allocation/validation.log`, bed scale 0.50, 30 see
 PCR-COCO vs PCR-First-COCO CS-4h difference +3.32 pp (paired permutation p = 5e-5); throughput equivalent
 within the 5% TOST margin; critical backlog 161.4 h (`backlogA.log`). LOS MAE/MedAE on MIMIC-IV
 2.110 / 0.816 d (`los_oof_metrics/mimic4_rawL1_kfold_metrics.csv`).
+
+Additional logs: `mimic4_allocation/arrival_stress.log` (uniform vs empirical arrivals), `calibration.log` (mortality proxy, full cohort),
+`los_rank.log` (Spearman and long-stay underestimation), `los_baselines/bench3/` (classical regression baselines).

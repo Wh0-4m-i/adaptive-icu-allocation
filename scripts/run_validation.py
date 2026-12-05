@@ -13,7 +13,7 @@ from pcr_coco_icu.simulator import run_simulation, resolve_load_schedule, resolv
 from scripts.run_trace_experiment import load_canonical_cohort, label
 
 import os
-BED=float(os.environ.get("VAL_BED","0.50")); SEEDS=int(os.environ.get("VAL_SEEDS","16"))
+BED=float(os.environ.get("VAL_BED","0.50")); SEEDS=int(os.environ.get("VAL_SEEDS","30"))
 CSK="critical_served_within_4h_rate"; THK="avg_patients_per_hour"
 POLICIES=[None,"acuity_fcfs","spt","utility_only","fixed_weights","pcr_first_coco","mbph"]
 tc=load_canonical_cohort(100000,use_pred_los=True)

@@ -2237,7 +2237,7 @@ def run_simulation(
         if trace_resample:
             np.random.default_rng(seed).shuffle(trace_pool)
         trace_hour_weights = np.asarray(trace_cohort.arrival_hour_weights, dtype=float)
-        # R2 stress-test: override the empirical hour-of-day arrival shape with a
+        # Stress test: override the empirical hour-of-day arrival shape with a
         # uniform 24-hour process when requested. Only
         # this weighting changes; everything else (schedules, policies, resources)
         # is identical, so paired comparisons remain valid.

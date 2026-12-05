@@ -1,0 +1,4 @@
+all stays with predictions: n=60371  Spearman rho=0.530
+  stays > 10 d: n=4111  mean predicted=3.7 d  mean recorded=17.9 d  share underestimated=0.999
+decision-eligible (recorded LOS >= 24 h): n=53017  Spearman rho=0.382
+  stays > 10 d: n=4111  mean predicted=3.7 d  mean recorded=17.9 d  share underestimated=0.999

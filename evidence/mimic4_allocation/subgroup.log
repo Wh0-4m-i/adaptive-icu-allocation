@@ -16,3 +16,17 @@ age<50          2224      28.5     51.1
 age 50-65       3983      28.7     49.6
 age 65-80       4762      28.7     51.1
 age>=80         2163      29.9     50.4
+
+=== CRITICAL by ICU-TYPE GROUP (first care unit) ===
+group              n  CS-4h(%)  wait(h)
+CICU            5886      29.6     49.7
+MICU            2239      27.6     52.0
+MICU/SICU       1199      33.3     47.9
+NeuroICU         275      22.2     56.2
+SICU            3533      27.5     51.4
+
+=== CRITICAL by ADMISSION TYPE (coarse) ===
+group                        n  CS-4h(%)  wait(h)
+emergency                 6321      28.1     51.1
+urgent                    2675      32.3     46.9
+elective/observation      4136      27.9     52.0

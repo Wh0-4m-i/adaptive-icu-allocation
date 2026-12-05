@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
 from pcr_coco_icu.simulator import run_simulation, resolve_load_schedule, resolve_load_schedule_family, STRESS_PRESETS
 from scripts.run_trace_experiment import load_canonical_cohort, ci95, cohen_d
 M=["critical_served_within_4h_rate","avg_patients_per_hour","total_patients_served","served_criticals"]
-SEEDS=int(os.environ.get("LC_SEEDS","10")); BED=float(os.environ.get("LC_BED","0.5"))
+SEEDS=int(os.environ.get("LC_SEEDS","30")); BED=float(os.environ.get("LC_BED","0.5"))
 tc=load_canonical_cohort(100000,use_pred_los=True)
 scheds=[resolve_load_schedule(m) for m in resolve_load_schedule_family('second_shock_family')]
 stress=STRESS_PRESETS['extreme']
