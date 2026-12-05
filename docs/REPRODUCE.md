@@ -36,7 +36,7 @@ bash scripts/jobs/run_job_oof_iv_rawL1.sh      # all MIMIC-IV tables (ordered by
 bash scripts/jobs/run_job_oof_mimic3_rawL1.sh  # MIMIC-III replay
 bash scripts/jobs/run_losceiling_bedsweep.sh   # LOS value: predicted vs oracle vs constant
 bash scripts/jobs/run_job_extras.sh            # unseen schedules, timeliness, full-LOS convention
-python scripts/run_task2_paired_subgroup.py    # paired subgroup table (needs the env vars below)
+python scripts/run_paired_subgroup.py    # paired subgroup table (needs the env vars below)
 ```
 The jobs export the settings used for every headline number:
 ```bash

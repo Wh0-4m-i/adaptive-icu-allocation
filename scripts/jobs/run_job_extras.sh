@@ -6,7 +6,7 @@ set -u
 cd "$(dirname "$0")/../.."
 export PCR_RESULTS="${PCR_RESULTS:-$PWD/results}"
 export PCR_DATA_ROOT="${PCR_DATA_ROOT:-$PWD/data}"
-OUT="$PCR_RESULTS/trace/oof_job_iv_rawL1/b7_extra"; mkdir -p "$OUT"
+OUT="$PCR_RESULTS/trace/oof_job_iv_rawL1/extras"; mkdir -p "$OUT"
 OOF="$PCR_RESULTS/trace/oof"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 S=scripts

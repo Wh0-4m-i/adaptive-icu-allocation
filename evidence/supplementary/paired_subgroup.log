@@ -1,6 +1,6 @@
 [residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
 [oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
-Task 2: 2 policies x 30 seeds x 5 schedules = 300 runs, bed=0.5, stay-level OOF (plain KFold, per 2026-10-06 decision)
+Paired subgroup run: 2 policies x 30 seeds x 5 schedules = 300 runs, bed=0.5, stay-level OOF (plain KFold)
   ... 25/300 runs done
   ... 50/300 runs done
   ... 75/300 runs done
@@ -15,7 +15,7 @@ Task 2: 2 policies x 30 seeds x 5 schedules = 300 runs, bed=0.5, stay-level OOF 
   ... 300/300 runs done
 
 ====================================================================================================
-TASK 2 -- PAIRED SUBGROUP ANALYSIS (PCR-COCO vs PCR-First-COCO), bed=0.5, 30 seeds x 5 sched, critical patients only
+PAIRED SUBGROUP ANALYSIS (PCR-COCO vs PCR-First-COCO), bed=0.5, 30 seeds x 5 sched, critical patients only
 ====================================================================================================
 subgroup                  n(crit,tot)  PCR-COCO%  PCR-First%  Delta(pp)          95%CI(pp)  paired-d   perm-p
 

@@ -41,8 +41,8 @@ from pcr_coco_icu.simulator import (
 )
 from scripts.run_trace_experiment import load_canonical_cohort
 
-SEEDS = int(os.environ.get("TASK2_SEEDS", "30"))
-BED = float(os.environ.get("TASK2_BED", "0.50"))
+SEEDS = int(os.environ.get("PAIRED_SEEDS", "30"))
+BED = float(os.environ.get("PAIRED_BED", "0.50"))
 COHORT_CSV = str(DATA_ROOT / "mimic-iv/Rich/trace_cohort_mimiciv.csv")
 
 POLICIES = {"pcr_coco": None, "pcr_first_coco": "pcr_first_coco"}

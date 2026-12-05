@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-§7.2 pre-check: does the acuity--LOS confound survive under RESIDUAL-LOS occupancy?
+pre-check: does the acuity--LOS confound survive under RESIDUAL-LOS occupancy?
 
 STANDALONE diagnostic. It does NOT run the simulator, does NOT touch scoring/
 bandit, and does NOT modify any existing code. It only READS the *canonical*
@@ -27,10 +27,8 @@ Verdict per (window, option):
   PASS    : critical is the longest-residual tier AND crit-stable gap > 0 (both
             real and predicted), and acuity->residual Spearman rho > 0.
   SHRINK  : ordering preserved (crit still top) but the gap is materially
-            smaller than the full-LOS baseline  -> recovery tier 2 (downgrade
-            magnitude, keep contribution).
-  REVERSE : critical no longer the longest-residual tier  -> recovery tier 4
-            (the real nightmare; report honestly).
+            smaller than the full-LOS baseline.
+  REVERSE : critical no longer the longest-residual tier.
 
 Usage:
   python scripts/check_residual_confound.py --dataset mimiciv
@@ -158,7 +156,7 @@ def verdict(crit: float, ser: float, stab: float, rho: float, baseline_gap: floa
         return "N/A"
     gap = crit - stab
     if gap <= 0 or (not np.isnan(rho) and rho <= 0):
-        return "REVERSE"  # the real nightmare: criticals no longer out-stay stable
+        return "REVERSE"  # criticals no longer out-stay stable
     # "materially smaller" = lost more than half the full-LOS crit-stable gap
     if baseline_gap > 0 and gap < 0.5 * baseline_gap:
         return "SHRINK"
@@ -228,7 +226,7 @@ def analyse(coh: Cohort, windows: List[float], floor_h: float) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="§7.2 residual-LOS confound pre-check (A/B sweep).")
+    ap = argparse.ArgumentParser(description="residual-LOS confound pre-check (A/B sweep).")
     ap.add_argument("--dataset", choices=["mimiciv", "mimiciii", "both"], default="mimiciv")
     ap.add_argument("--windows", default="6,12,24", help="comma-separated t_dec hours to sweep")
     ap.add_argument("--floor", type=float, default=2.0, help="Option-B residual floor (hours)")
@@ -239,7 +237,7 @@ def main() -> None:
     names = ["mimiciv", "mimiciii"] if args.dataset == "both" else [args.dataset]
 
     print("=" * 100)
-    print("§7.2 RESIDUAL-LOS CONFOUND PRE-CHECK   (gap = mean crit - mean stable, hours; rho = acuity->LOS Spearman)")
+    print("RESIDUAL-LOS CONFOUND PRE-CHECK   (gap = mean crit - mean stable, hours; rho = acuity->LOS Spearman)")
     if args.quick:
         print("  ** QUICK MODE: subsampled cohort — smoke test only, do NOT trust for the decision **")
     print("=" * 100)
@@ -255,12 +253,11 @@ def main() -> None:
 
     print("\nReading the table (verdict tests the load-bearing Prop-1 condition: critical out-stays STABLE):")
     print("  PASS       -> crit-stable gap > 0 and acuity->LOS gradient > 0; residual run is safe.")
-    print("  SHRINK     -> gap still positive but <50% of full-LOS baseline; recovery tier 2 (downgrade magnitude).")
-    print("  REVERSE    -> critical no longer out-stays stable; recovery tier 4 (report honestly).")
+    print("  SHRINK     -> gap still positive but <50% of full-LOS baseline.")
+    print("  REVERSE    -> critical no longer out-stays stable.")
     print("  [ser>crit] -> serious tier stays longest (criticals truncated by early mortality); does NOT")
-    print("                break the crit-vs-stable exemption logic, but report it and consider extending")
-    print("                the exemption to the serious tier on that dataset.")
-    print("  If Option A is worse than Option B at a window, make Option B the primary analysis (tier 1 fix).")
+    print("                break the crit-vs-stable exemption logic, and is reported separately.")
+    print("  Compare Option A and Option B at each window.")
 
 
 if __name__ == "__main__":

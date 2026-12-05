@@ -1,5 +1,5 @@
 ====================================================================================================
-§7.2 RESIDUAL-LOS CONFOUND PRE-CHECK   (gap = mean crit - mean stable, hours; rho = acuity->LOS Spearman)
+RESIDUAL-LOS CONFOUND PRE-CHECK   (gap = mean crit - mean stable, hours; rho = acuity->LOS Spearman)
 ====================================================================================================
 [residual/A] t_dec=24.0h excluded 6930/51309 retained 44379 | acuity before={'stable': 31109, 'serious': 13911, 'critical': 6289} after={'stable': 25656, 'serious': 12879, 'critical': 5844}
 [oof-proxy] mortality proxy strict OOF over 44379 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.710 Brier=0.097
@@ -21,9 +21,8 @@
 
 Reading the table (verdict tests the load-bearing Prop-1 condition: critical out-stays STABLE):
   PASS       -> crit-stable gap > 0 and acuity->LOS gradient > 0; residual run is safe.
-  SHRINK     -> gap still positive but <50% of full-LOS baseline; recovery tier 2 (downgrade magnitude).
-  REVERSE    -> critical no longer out-stays stable; recovery tier 4 (report honestly).
+  SHRINK     -> gap still positive but <50% of full-LOS baseline.
+  REVERSE    -> critical no longer out-stays stable.
   [ser>crit] -> serious tier stays longest (criticals truncated by early mortality); does NOT
-                break the crit-vs-stable exemption logic, but report it and consider extending
-                the exemption to the serious tier on that dataset.
-  If Option A is worse than Option B at a window, make Option B the primary analysis (tier 1 fix).
+                break the crit-vs-stable exemption logic, and is reported separately
+  Compare Option A and Option B at each window.

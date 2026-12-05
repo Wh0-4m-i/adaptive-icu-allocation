@@ -1,4 +1,4 @@
-"""Residual-LOS §8 supplement: cohort N, mean/residual LOS, bed count B@0.50,
+"""Residual-LOS supplement: cohort N, mean/residual LOS, bed count B@0.50,
 and PCR-COCO default critical backlog (30 seeds x 5 schedules).
 
 Reads residual config from env (PCR_RESIDUAL_LOS / _OPTION / _TDEC_H / _FLOOR_H),

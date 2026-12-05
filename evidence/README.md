@@ -8,7 +8,7 @@ Aggregate outputs (means, CIs, tests) of the runs behind the paper's tables. The
 | `mimic3_allocation/` | `scripts/jobs/run_job_oof_mimic3_rawL1.sh` | MIMIC-III replay logs |
 | `los_oof_metrics/` | `scripts/kfold_oof_los_rawL1.py` | Per-fold MAE / MedAE / R2 of the Transformer-MoE (5 stay-level folds) |
 | `los_baselines/` | `benchmarks/` | Per-baseline fold metrics for the LOS comparison table |
-| `review_checks/` | `run_task2_paired_subgroup.py`, `run_validation.py` | Paired subgroup tests, headline validation, backlog significance |
+| `supplementary/` | `run_paired_subgroup.py`, `run_validation.py` | Paired subgroup tests, headline validation, backlog significance |
 
 Headline cross-check (`mimic4_allocation/validation.log`, bed scale 0.50, 30 seeds x 5 schedules):
 PCR-COCO vs PCR-First-COCO CS-4h difference +3.32 pp (paired permutation p = 5e-5); throughput equivalent
