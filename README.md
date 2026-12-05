@@ -24,6 +24,8 @@ PCR-COCO ranks **already-assessed, eligible patients** for the next available be
 3. Assigns beds using Hungarian matching.
 4. Estimates LOS using a diffusion-imputed (CSDI) Transformer mixture of experts based on the first 24 hours of ICU data.
 
+![Summary](<picture/Acuity-Aware Congestion-Sensitive ICU Bed Allocation and Prioritization via Adaptive Policy-Mixing Control.png>)
+
 <p align="center">
   <img src="picture/architecture.png" alt="PCR-COCO framework architecture" width="70%">
 </p>
