@@ -1,0 +1,29 @@
+[residual/A] t_dec=24.0h excluded 6930/51309 retained 44379 | acuity before={'stable': 31109, 'serious': 13911, 'critical': 6289} after={'stable': 25656, 'serious': 12879, 'critical': 5844}
+[oof-proxy] mortality proxy strict OOF over 44379 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.710 Brier=0.097
+
+############################################################################################
+OPERATING-POINT SWEEP (bed_scale) -> baseline collapse  (real MIMIC-IV n=44379, scoring_los=pred(MoE), resample=per-seed)
+family=second_shock_family  stress=extreme  slope=1.0  seeds=30
+############################################################################################
+
+--- overall_cs4h  (critical_served_within_4h_rate) ---
+ bed_x       pcr_coco  pcr_first  best_base worst_base  gap_pp  d_vs_pcrf  sep
+  0.55    0.270±0.009      0.225      0.228      0.214    +4.2      +0.92  STRONG
+
+--- throughput/hr  (avg_patients_per_hour) ---
+ bed_x       pcr_coco  pcr_first  best_base worst_base  gap_pp  d_vs_pcrf  sep
+  0.55    3.008±0.040      3.009      3.011      2.980    -0.3      -0.00  tie/none
+
+--- served_crit  (served_criticals) ---
+ bed_x       pcr_coco  pcr_first  best_base worst_base  gap_pp  d_vs_pcrf  sep
+  0.55  133.320±2.431    132.307    133.300    130.973    +2.0      +0.07  tie/none
+
+--- recovery_cs4h  (recovery_cs_4h_rate) ---
+ bed_x       pcr_coco  pcr_first  best_base worst_base  gap_pp  d_vs_pcrf  sep
+  0.55    0.086±0.009      0.061      0.063      0.056    +2.4      +0.45  weak
+
+--- postshift_cs4h  (post_shift_cs_4h_rate) ---
+ bed_x       pcr_coco  pcr_first  best_base worst_base  gap_pp  d_vs_pcrf  sep
+  0.55    0.164±0.013      0.113      0.117      0.102    +4.7      +0.69  weak
+
+looking for: baseline CS-4h collapsing while gap_pp>0 and d>=0.8 (STRONG separation)

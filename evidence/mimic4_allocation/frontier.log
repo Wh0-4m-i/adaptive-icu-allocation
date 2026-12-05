@@ -1,0 +1,21 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+
+########################################################################################
+2-OBJ FRONTIER (real MIMIC-IV n=53023, bed_scale=0.5, pred LOS, resample, crit_COCO_exempt=OFF)
+family=second_shock_family (5 sched)  stress=extreme  seeds=30
+########################################################################################
+
+policy             throughput/hr         CS-4h  served_crit  wait_crit  pareto
+**PCR-COCO**        2.576±0.035    0.198±0.004        260.2       53.4  <== FRONTIER
+fixed_weights       2.577±0.035    0.167±0.004        260.2       53.7  <== FRONTIER
+acuity_fcfs         2.549±0.035    0.166±0.004        257.3       54.6
+pcr_first_coco      2.587±0.035    0.164±0.004        257.9       54.8  <== FRONTIER
+spt                 2.588±0.035    0.155±0.004        257.1       55.8  <== FRONTIER
+utility_only        2.552±0.035    0.154±0.004        254.9       56.3
+mbph                2.552±0.035    0.154±0.004        254.9       56.3
+
+Pareto frontier (max throughput & CS-4h): ['pcr_coco', 'spt', 'fixed_weights', 'pcr_first_coco']
+SELL HOLDS IF: pcr_coco on frontier; spt high-x/low-y; acuity_fcfs low-x/high-y; pcr_first_coco/fixed_weights dominated.
+
+saved figure -> results/trace/oof_job_iv_rawL1/frontier_bed05_oof.png

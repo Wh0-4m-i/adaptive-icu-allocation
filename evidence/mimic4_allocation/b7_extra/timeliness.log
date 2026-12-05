@@ -1,0 +1,13 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+
+=== TIMELINESS (residual-A, bed0.5, 30s) — rates as %, d vs PCR-First ===
+  critical_served_within_2h_rate     pcr= 18.32  pcr_first= 15.63  d=+1.04
+  critical_served_within_4h_rate     pcr= 19.76  pcr_first= 16.44  d=+1.27
+  peak_cs_4h_rate                    pcr= 26.18  pcr_first= 17.78  d=+0.48
+  post_shift_cs_4h_rate              pcr=  8.16  pcr_first=  5.05  d=+0.60
+  recovery_cs_4h_rate                pcr=  4.55  pcr_first=  2.62  d=+0.50
+--- wait times (h, lower better; d>0 means PCR-COCO shorter) ---
+  avg_wait_critical                  pcr= 53.35  pcr_first= 54.77  d=+0.14
+  peak_avg_wait_critical             pcr= 12.58  pcr_first= 15.40  d=+0.51
+  worst_shock_avg_wait_critical      pcr= 13.78  pcr_first= 15.47  d=+0.32

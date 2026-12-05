@@ -1,0 +1,29 @@
+====================================================================================================
+§7.2 RESIDUAL-LOS CONFOUND PRE-CHECK   (gap = mean crit - mean stable, hours; rho = acuity->LOS Spearman)
+====================================================================================================
+[residual/A] t_dec=24.0h excluded 6930/51309 retained 44379 | acuity before={'stable': 31109, 'serious': 13911, 'critical': 6289} after={'stable': 25656, 'serious': 12879, 'critical': 5844}
+[oof-proxy] mortality proxy strict OOF over 44379 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.710 Brier=0.097
+
+[mimiciii]  paper N=51309   loaded stays with prediction=44379
+    critical:   5844 stays     serious:  12879 stays      stable:  25656 stays
+  Full-LOS baseline (t_dec=0, all N=44379):
+    REAL  h  crit/ser/stable = 132.3/146.0/94.2   gap(crit-stable)=+38.1h  ratio=1.40x
+    PRED  h  crit/ser/stable = 74.2/82.5/65.1   gap(crit-stable)=+9.0h  ratio=1.14x
+
+   win opt  N_keep  excl% |     REAL crit/ser/stab    gapR   rhoR |     PRED crit/ser/stab    gapP   rhoP |  verdict
+  ------------------------------------------------------------------------------------------------------------------
+     6   A   44379   0.0% |  126.3/140.0/ 88.2   +38.1  +0.18 |   68.2/ 76.5/ 59.1    +9.0  +0.12 |  PASS [ser>crit]
+     6   B   44379   0.0% |  126.3/140.0/ 88.2   +38.1  +0.18 |   68.2/ 76.5/ 59.1    +9.0  +0.12 |  PASS [ser>crit]
+    12   A   44379   0.0% |  120.3/134.0/ 82.2   +38.1  +0.18 |   62.2/ 70.5/ 53.1    +9.0  +0.12 |  PASS [ser>crit]
+    12   B   44379   0.0% |  120.3/134.0/ 82.2   +38.1  +0.18 |   62.2/ 70.5/ 53.1    +9.0  +0.12 |  PASS [ser>crit]
+    24   A   44379   0.0% |  108.3/122.0/ 70.2   +38.1  +0.18 |   50.2/ 58.5/ 41.1    +9.0  +0.12 |  PASS [ser>crit]
+    24   B   44379   0.0% |  108.3/122.0/ 70.2   +38.1  +0.18 |   50.4/ 58.7/ 41.4    +9.0  +0.12 |  PASS [ser>crit]
+
+Reading the table (verdict tests the load-bearing Prop-1 condition: critical out-stays STABLE):
+  PASS       -> crit-stable gap > 0 and acuity->LOS gradient > 0; residual run is safe.
+  SHRINK     -> gap still positive but <50% of full-LOS baseline; recovery tier 2 (downgrade magnitude).
+  REVERSE    -> critical no longer out-stays stable; recovery tier 4 (report honestly).
+  [ser>crit] -> serious tier stays longest (criticals truncated by early mortality); does NOT
+                break the crit-vs-stable exemption logic, but report it and consider extending
+                the exemption to the serious tier on that dataset.
+  If Option A is worse than Option B at a window, make Option B the primary analysis (tier 1 fix).

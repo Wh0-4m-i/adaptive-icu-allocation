@@ -1,0 +1,10 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+timing (serial)...
+
+policy                CS-2h  CS-4h  thrpt  backlog  delay runtime(s)
+PCR-COCO              18.32  19.76  2.576    161.4   53.4      10.71
+Dynamic-priority      15.91  16.72  2.576    167.2   53.7       4.24
+Bandit w/o regime     18.32  19.78  2.576    159.4   53.3      10.66
+PCR-COCO w/o LOS      18.02  19.59  2.550    158.2   54.2      10.54
+PCR-First-COCO        15.63  16.44  2.587    279.1   54.8       4.04

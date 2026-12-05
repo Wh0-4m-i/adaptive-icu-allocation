@@ -1,0 +1,20 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+
+=== LOS CEILING bed=0.4 seeds=30 crit_exempt=0 ===
+
+  critical_served_within_4h_rate
+    no_los=   0.147  pred=   0.148 (d_vs_nolos=+0.04)  oracle=   0.150 (d_vs_nolos=+0.12)
+    => LOS-accuracy ceiling: pred captures 34% of oracle's contribution
+
+  avg_patients_per_hour
+    no_los=   2.022  pred=   2.049 (d_vs_nolos=+0.15)  oracle=   2.127 (d_vs_nolos=+0.59)
+    => LOS-accuracy ceiling: pred captures 26% of oracle's contribution
+
+  total_patients_served
+    no_los= 679.440  pred= 688.467 (d_vs_nolos=+0.15)  oracle= 714.780 (d_vs_nolos=+0.59)
+    => LOS-accuracy ceiling: pred captures 26% of oracle's contribution
+
+  served_criticals
+    no_los= 204.587  pred= 207.273 (d_vs_nolos=+0.12)  oracle= 214.953 (d_vs_nolos=+0.45)
+    => LOS-accuracy ceiling: pred captures 26% of oracle's contribution

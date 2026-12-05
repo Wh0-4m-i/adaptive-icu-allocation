@@ -1,0 +1,47 @@
+# LOS model configuration for mimic4 (CSDI imputer + Transformer-MoE). Values follow paper Table 'impl_hparams'.
+# Used by: python los_pipeline/run_pipeline.py --config <this file> --dataset mimic4
+dataset: mimic4
+imputer:
+  ckpt: results/mimic4_run/imputer/csdi.ckpt
+paths:
+  data_mimic_eicu: data/eicu/(10) df_eicu_model_regression.csv
+  data_mimic_iii: data/mimic-iii/Regression/(9) df_mimic_iii_regression_model.csv
+  data_mimic_iv: data/mimic-iv/(14) df_mimic_iv_model_regression.csv
+  out_dir: results/los
+predictor:
+  ckpt: results/mimic4_run/predictor/model.ckpt
+preprocessing:
+  clip_target: false
+  clip_target_max: null
+  clip_target_min: 0.0
+  eval_use_original_target: true
+  scaler: robust
+  target: log1p
+profiling:
+  enable: true
+  top_k_features: 30
+random_state: 42
+training:
+  amp: true
+  batch_size: 128
+  crps_weight: 0.2
+  d_model: 128
+  dropout: 0.1
+  expert_hidden_dim: 128
+  gradient_clip: 1.0
+  huber_delta: 0.25
+  k_folds: 0
+  learning_rate: 0.0003
+  load_balance_alpha: 0.1
+  loss: mae
+  max_epochs: 200
+  min_delta: 0.0003
+  moe_top_k: 2
+  num_experts: 4
+  num_layers: 2
+  patience: 50
+  quantile_weight: 0.3
+  quantiles: []
+  save_quantiles: false
+  use_crps: false
+  weight_decay: 5.0e-05

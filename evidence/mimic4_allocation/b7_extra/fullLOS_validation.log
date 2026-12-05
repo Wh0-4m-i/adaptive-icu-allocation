@@ -1,0 +1,17 @@
+[oof-proxy] mortality proxy strict OOF over 60371 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.750 Brier=0.084
+
+==============================================================================
+VALIDATION (bed=0.5, 30 seeds x 5 sched = 150 paired obs, crit-exempt)
+==============================================================================
+
+[1] PAIRED PERMUTATION — CS-4h win (one-sided, H1: PCR-COCO > baseline)
+  PCR-COCO vs pcr_first_coco  : Δ=+0.0281  paired-d=+1.83  p=0.00005  SIG
+  PCR-COCO vs acuity_fcfs     : Δ=+0.0253  paired-d=+1.64  p=0.00005  SIG
+
+[2] TOST EQUIVALENCE — throughput (margin=5% of baseline mean)
+  PCR-COCO vs pcr_first_coco  : Δ=-0.0072/hr  90%CI=[-0.009,-0.005]  margin=±0.128  p=0.0000  EQUIVALENT
+  PCR-COCO vs spt             : Δ=-0.0108/hr  90%CI=[-0.013,-0.009]  margin=±0.128  p=0.0000  EQUIVALENT
+
+[3] BOOTSTRAP 95% CI — LOS throughput contribution (PCR-COCO pred vs no_los)
+  Δthroughput = +0.0242/hr  95%CI=[+0.0213,+0.0270]  paired-d=+1.36  >0 (LOS contributes)
+  permutation p (pred>no_los) = 0.00005  SIG

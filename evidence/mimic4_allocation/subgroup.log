@@ -1,0 +1,18 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+logged served patients: 44078
+
+=== BY ACUITY TIER (served-within-4h + delay) ===
+tier             n within4h(%)  delay(h)
+critical     13132        28.9      50.5
+serious       5701        20.1      56.2
+stable       25245        22.1      52.8
+
+=== CRITICAL by SEX / AGE ===
+subgroup           n  CS-4h(%)  wait(h)
+sex=A           4801      28.2     51.6
+sex=B           8331      29.3     49.9
+age<50          2224      28.5     51.1
+age 50-65       3983      28.7     49.6
+age 65-80       4762      28.7     51.1
+age>=80         2163      29.9     50.4

@@ -1,0 +1,15 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+
+config                    CS-4h   thrpt  backlog
+default                 19.76±0.40   2.576    161.4
+PCR-weight 0.15         19.75±0.40   2.576    162.7
+PCR-weight 0.40         19.75±0.40   2.576    160.9
+PCR-weight 0.60         19.75±0.40   2.577    160.5
+COCO/LOS-w 0.25         19.76±0.40   2.576    161.4
+COCO/LOS-w 0.75         19.76±0.40   2.576    161.4
+COCO/LOS-w 1.0          19.76±0.40   2.576    161.4
+util(noncrit) 0.7       19.78±0.40   2.576    161.0
+util(noncrit) 1.3       19.74±0.40   2.576    162.0
+util(noncrit) 1.6       19.74±0.40   2.576    162.1
+acuity-exempt OFF       18.94±0.42   2.579    216.9

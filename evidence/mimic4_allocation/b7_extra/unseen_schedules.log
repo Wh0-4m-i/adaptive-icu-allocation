@@ -1,0 +1,9 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+
+unseen schedule           PCR-COCO  PCR-First  gap_pp      d  thrpt_d
+triple_wave_timing           16.86      14.47   +2.38  +0.82    -0.11
+prolonged_surge_timing       16.91      13.58   +3.33  +1.73    -0.16
+early_spike_timing           19.10      19.26   -0.16  -0.05    -0.13
+
+unseen-schedule mean: CS-4h gap +1.8pp, d +0.83 (throughput ~equivalent)

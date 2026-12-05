@@ -1,0 +1,11 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+
+variant                     CS-4h  CS-2h  thrpt  backlog d_CS4h_vs_full
+Full PCR-COCO               19.76  18.32  2.576    161.4          +0.00
+w/o regime-conditioning     19.78  18.32  2.576    159.4          +0.01
+w/o peak-SLA guard          19.73  18.26  2.576    161.8          -0.01
+w/o adaptive-context        19.75  18.34  2.577    162.3          -0.00
+w/o all three (adaptive)    19.74  18.30  2.575    159.9          -0.01
+Static fixed-weights        16.72  15.93  2.577    167.0          -1.17
+Static PCR-First-COCO       16.44  15.63  2.587    279.1          -1.27

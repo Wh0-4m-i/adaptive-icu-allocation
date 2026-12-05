@@ -1,0 +1,34 @@
+[residual/A] t_dec=24.0h excluded 6930/51309 retained 44379 | acuity before={'stable': 31109, 'serious': 13911, 'critical': 6289} after={'stable': 25656, 'serious': 12879, 'critical': 5844}
+[oof-proxy] mortality proxy strict OOF over 44379 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.710 Brier=0.097
+
+############################################################################################
+OPERATING-POINT SWEEP (bed_scale) -> baseline collapse  (real MIMIC-IV n=44379, scoring_los=pred(MoE), resample=per-seed)
+family=second_shock_family  stress=extreme  slope=1.0  seeds=30
+############################################################################################
+
+--- overall_cs4h  (critical_served_within_4h_rate) ---
+ bed_x       pcr_coco  pcr_first  best_base worst_base  gap_pp  d_vs_pcrf  sep
+  0.60    0.356±0.030      0.314      0.320      0.285    +3.6      +0.23  weak
+  0.65    0.583±0.048      0.538      0.547      0.488    +3.6      +0.15  tie/none
+
+--- throughput/hr  (avg_patients_per_hour) ---
+ bed_x       pcr_coco  pcr_first  best_base worst_base  gap_pp  d_vs_pcrf  sep
+  0.60    3.251±0.041      3.251      3.252      3.225    -0.1      -0.00  tie/none
+  0.65    3.444±0.038      3.445      3.446      3.428    -0.3      -0.01  tie/none
+
+--- served_crit  (served_criticals) ---
+ bed_x       pcr_coco  pcr_first  best_base worst_base  gap_pp  d_vs_pcrf  sep
+  0.60  143.667±2.634    142.767    143.673    141.593    -0.7      +0.05  tie/none
+  0.65  152.080±2.572    151.647    152.100    150.727    -2.0      +0.03  tie/none
+
+--- recovery_cs4h  (recovery_cs_4h_rate) ---
+ bed_x       pcr_coco  pcr_first  best_base worst_base  gap_pp  d_vs_pcrf  sep
+  0.60    0.187±0.038      0.166      0.171      0.136    +1.6      +0.09  tie/none
+  0.65    0.477±0.063      0.453      0.462      0.396    +1.5      +0.06  tie/none
+
+--- postshift_cs4h  (post_shift_cs_4h_rate) ---
+ bed_x       pcr_coco  pcr_first  best_base worst_base  gap_pp  d_vs_pcrf  sep
+  0.60    0.259±0.036      0.212      0.218      0.180    +4.1      +0.21  weak
+  0.65    0.514±0.057      0.462      0.472      0.406    +4.2      +0.14  tie/none
+
+looking for: baseline CS-4h collapsing while gap_pp>0 and d>=0.8 (STRONG separation)

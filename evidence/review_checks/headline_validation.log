@@ -1,0 +1,18 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+
+==============================================================================
+VALIDATION (bed=0.5, 30 seeds x 5 sched = 150 paired obs, crit-exempt)
+==============================================================================
+
+[1] PAIRED PERMUTATION — CS-4h win (one-sided, H1: PCR-COCO > baseline)
+  PCR-COCO vs pcr_first_coco  : Δ=+0.0332  paired-d=+1.95  p=0.00005  SIG
+  PCR-COCO vs fixed_weights   : Δ=+0.0304  paired-d=+1.74  p=0.00005  SIG
+
+[2] TOST EQUIVALENCE — throughput (margin=5% of baseline mean)
+  PCR-COCO vs pcr_first_coco  : Δ=-0.0108/hr  90%CI=[-0.013,-0.008]  margin=±0.129  p=0.0000  EQUIVALENT
+  PCR-COCO vs spt             : Δ=-0.0121/hr  90%CI=[-0.015,-0.009]  margin=±0.129  p=0.0000  EQUIVALENT
+
+[3] BOOTSTRAP 95% CI — LOS throughput contribution (PCR-COCO pred vs no_los)
+  Δthroughput = +0.0268/hr  95%CI=[+0.0235,+0.0301]  paired-d=+1.28  >0 (LOS contributes)
+  permutation p (pred>no_los) = 0.00005  SIG

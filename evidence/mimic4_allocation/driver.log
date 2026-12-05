@@ -1,0 +1,30 @@
+===== JOB oof_iv_rawL1 START Mon Sep 21 15:30:35 UTC 2026 =====
+### [15:30:35] BEGIN bedsweep
+### [16:03:43] END   bedsweep rc=0
+### [16:03:43] BEGIN validation
+### [16:08:51] END   validation rc=0
+### [16:08:51] BEGIN p2_baselines
+### [16:17:29] END   p2_baselines rc=0
+### [16:17:29] BEGIN ablation
+### [16:26:30] END   ablation rc=0
+### [16:26:30] BEGIN sensitivity
+### [16:42:34] END   sensitivity rc=0
+### [16:42:34] BEGIN losceiling
+### [16:47:27] END   losceiling rc=0
+### [16:47:27] BEGIN dynprio
+### [16:49:46] END   dynprio rc=0
+### [16:49:46] BEGIN robustness
+### [16:58:16] END   robustness rc=0
+### [16:58:16] BEGIN backlogA
+### [17:00:18] END   backlogA rc=0
+### [17:00:18] BEGIN validationB
+### [17:05:22] END   validationB rc=0
+### [17:05:22] BEGIN backlogB
+### [17:07:18] END   backlogB rc=0
+### [17:07:18] BEGIN confound
+### [17:07:34] END   confound rc=0
+### [17:07:34] BEGIN frontier
+### [17:11:00] END   frontier rc=0
+### [17:11:00] BEGIN subgroup
+### [17:20:02] END   subgroup rc=0
+===== JOB oof_iv_rawL1 DONE  Mon Sep 21 17:20:02 UTC 2026 =====

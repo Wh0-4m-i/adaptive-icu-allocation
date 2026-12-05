@@ -1,0 +1,13 @@
+[extract] loading canonical cohort (severity computation, ~10-15 min)...
+[extract] saved 60371 stays -> results/trace/oof/confound_data.csv
+
+=== 1. Predicted LOS by acuity tier (all stays with a prediction, hours) ===
+  critical   n= 16582  mean pred LOS =   65.7 h
+  serious    n=  7636  mean pred LOS =   63.1 h
+  stable     n= 36153  mean pred LOS =   52.6 h
+  ratio crit/stable = 1.25x
+
+=== 2. Crit-stable confound gap by residual convention (decision epoch t_dec=24h) ===
+  Res-A      N= 53023  PRED gap= +10.0h ratio=1.30x   REAL gap= +41.6h ratio=1.73x
+  Res-B      N= 60371  PRED gap= +12.5h ratio=1.42x   REAL gap= +45.8h ratio=1.96x
+  Full-LOS   N= 60371  PRED gap= +13.0h ratio=1.25x   REAL gap= +46.5h ratio=1.65x

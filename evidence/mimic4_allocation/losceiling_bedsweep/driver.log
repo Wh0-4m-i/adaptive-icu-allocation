@@ -1,0 +1,13 @@
+### [08:36:21] BEGIN bed=0.40
+### [08:40:26] END   bed=0.40 exit=0
+### [08:40:26] BEGIN bed=0.45
+### [08:45:01] END   bed=0.45 exit=0
+### [08:45:01] BEGIN bed=0.50
+### [08:49:56] END   bed=0.50 exit=0
+### [08:49:56] BEGIN bed=0.55
+### [08:55:17] END   bed=0.55 exit=0
+### [08:55:17] BEGIN bed=0.60
+### [09:01:11] END   bed=0.60 exit=0
+### [09:01:11] BEGIN bed=0.65
+### [09:07:29] END   bed=0.65 exit=0
+===== losceiling bed-sweep DONE Tue Sep 22 09:07:29 UTC 2026 =====

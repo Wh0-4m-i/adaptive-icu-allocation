@@ -1,0 +1,15 @@
+# Versions used for the reported runs are the minimum below; the smoke test in docs/REPRODUCE.md
+# was also executed with Python 3.12, torch 2.7, numpy 2.3, pandas 2.3, scikit-learn 1.6, scipy 1.16.
+numpy>=1.24
+scipy>=1.10
+pandas>=1.5
+scikit-learn>=1.2
+torch>=2.0        # paper: PyTorch 2.0, one V100-32GB, FP16 AMP (LOS model only)
+pyyaml>=6.0
+matplotlib>=3.7
+joblib>=1.2
+tqdm>=4.65
+shap>=0.42        # LOS-model feature attribution only
+# baselines (benchmarks/): lightgbm, xgboost
+lightgbm>=3.3
+xgboost>=1.7

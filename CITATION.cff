@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Acuity-Aware Congestion-Sensitive ICU Bed Allocation and Prioritization via Adaptive Policy-Mixing Control"
+type: software
+authors:
+  - family-names: Tanutsiriteeradet
+    given-names: Sahawat
+  - family-names: Kumwilaisak
+    given-names: Wuttipong
+    orcid: "https://orcid.org/0000-0002-2957-6084"
+  - family-names: Sujjavorakul
+    given-names: Kritsaporn
+license: MIT
+repository-code: "https://github.com/Wh0-4m-i/adaptive-icu-allocation"
+doi: "10.1109/ACCESS.2026.3758579"
+preferred-citation:
+  type: article
+  title: "Acuity-Aware Congestion-Sensitive ICU Bed Allocation and Prioritization via Adaptive Policy-Mixing Control"
+  authors:
+    - family-names: Tanutsiriteeradet
+      given-names: Sahawat
+    - family-names: Kumwilaisak
+      given-names: Wuttipong
+    - family-names: Sujjavorakul
+      given-names: Kritsaporn
+  journal: "IEEE Access"
+  year: 2026
+  month: 12
+  doi: "10.1109/ACCESS.2026.3758579"
+  # TODO: add volume and pages once assigned.

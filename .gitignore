@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# Never commit credentialed-data derivatives (PhysioNet data use agreement)
+data/
+results/
+*.npz
+*.npy
+*.ckpt
+*.pt
+*.pkl
+*oof_los*.csv
+*fold_assignment*.csv

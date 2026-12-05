@@ -1,0 +1,55 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+
+############################################################################################
+TRACE ABLATION (real MIMIC-IV n=53023, scoring_los=pred(MoE), resample=per-seed)
+family=second_shock_family (5 schedules)  stress=extreme  bed_scale=0.5  seeds=30
+############################################################################################
+running 900 sims on 24 workers...
+
+--- critical_served_within_4h_rate  (full pcr_coco = 0.198±0.004) ---
+variant                      mean  gap_vs_full_pp  contrib_d  effect (higher better)
+pcr_coco              0.198±0.004            +0.0      +0.00  (reference)
+no_pcr                0.196±0.004            -0.1      +0.05  negligible
+no_coco               0.198±0.004            +0.0      -0.01  negligible
+no_bandit             0.167±0.004            -3.0      +1.17  contributes-STRONG
+no_los                0.195±0.004            -0.2      +0.08  negligible
+no_pcr_no_coco        0.194±0.004            -0.3      +0.13  negligible
+
+--- recovery_cs_4h_rate  (full pcr_coco = 0.045±0.007) ---
+variant                      mean  gap_vs_full_pp  contrib_d  effect (higher better)
+pcr_coco              0.045±0.007            +0.0      +0.00  (reference)
+no_pcr                0.045±0.007            -0.1      +0.01  negligible
+no_coco               0.046±0.007            +0.0      -0.01  negligible
+no_bandit             0.027±0.006            -1.8      +0.47  contributes
+no_los                0.044±0.007            -0.1      +0.02  negligible
+no_pcr_no_coco        0.044±0.007            -0.1      +0.03  negligible
+
+--- post_shift_cs_4h_rate  (full pcr_coco = 0.082±0.009) ---
+variant                      mean  gap_vs_full_pp  contrib_d  effect (higher better)
+pcr_coco              0.082±0.009            +0.0      +0.00  (reference)
+no_pcr                0.080±0.009            -0.1      +0.02  negligible
+no_coco               0.082±0.009            +0.0      -0.01  negligible
+no_bandit             0.052±0.008            -3.0      +0.57  contributes
+no_los                0.080±0.009            -0.2      +0.04  negligible
+no_pcr_no_coco        0.079±0.009            -0.3      +0.05  negligible
+
+--- critical_backlog_hours  (full pcr_coco = 161.413±2.027) ---
+variant                      mean  gap_vs_full_pp  contrib_d  effect (lower better)
+pcr_coco            161.413±2.027            +0.0      -0.00  (reference)
+no_pcr              174.027±2.297         +1261.3      +0.93  contributes-STRONG
+no_coco             158.227±2.014          -318.7      -0.25  removal-HELPS
+no_bandit           167.000±2.126          +558.7      +0.43  contributes
+no_los              158.387±2.271          -302.7      -0.23  removal-HELPS
+no_pcr_no_coco      188.267±3.605         +2685.3      +1.47  contributes-STRONG
+
+--- deaths_averted_proxy  (full pcr_coco = 0.015±0.001) ---
+variant                      mean  gap_vs_full_pp  contrib_d  effect (higher better)
+pcr_coco              0.015±0.001            +0.0      +0.00  (reference)
+no_pcr                0.015±0.001            +0.0      +0.00  negligible
+no_coco               0.015±0.001            +0.0      +0.00  negligible
+no_bandit             0.015±0.001            +0.0      +0.00  negligible
+no_los                0.014±0.001            -0.1      +0.06  negligible
+no_pcr_no_coco        0.015±0.001            +0.0      +0.00  negligible
+
+expected: full pcr_coco on top for overall CS-4h; each removal -> +d (degrades)

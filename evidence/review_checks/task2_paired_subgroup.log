@@ -1,0 +1,34 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+Task 2: 2 policies x 30 seeds x 5 schedules = 300 runs, bed=0.5, stay-level OOF (plain KFold, per 2026-10-06 decision)
+  ... 25/300 runs done
+  ... 50/300 runs done
+  ... 75/300 runs done
+  ... 100/300 runs done
+  ... 125/300 runs done
+  ... 150/300 runs done
+  ... 175/300 runs done
+  ... 200/300 runs done
+  ... 225/300 runs done
+  ... 250/300 runs done
+  ... 275/300 runs done
+  ... 300/300 runs done
+
+====================================================================================================
+TASK 2 -- PAIRED SUBGROUP ANALYSIS (PCR-COCO vs PCR-First-COCO), bed=0.5, 30 seeds x 5 sched, critical patients only
+====================================================================================================
+subgroup                  n(crit,tot)  PCR-COCO%  PCR-First%  Delta(pp)          95%CI(pp)  paired-d   perm-p
+
+--- by CARE UNIT ---
+CICU                       150/ 17249      27.5       23.1     +4.43 [ +3.94, +4.93]    +1.41  0.00005
+MICU                       150/  6737      28.9       24.7     +4.19 [ +3.60, +4.81]    +1.11  0.00005
+MICU/SICU                  150/  3836      31.4       25.6     +5.80 [ +4.95, +6.68]    +1.06  0.00005
+NeuroICU                   150/   765      21.0       17.2     +3.75 [ +2.29, +5.33]    +0.39  0.00005
+SICU                       150/ 10444      28.3       23.7     +4.68 [ +4.14, +5.25]    +1.35  0.00005
+
+--- by ADMISSION TYPE (coarse) ---
+emergency                  150/ 18405      29.6       24.7     +4.82 [ +4.37, +5.29]    +1.65  0.00005
+urgent                     150/  7939      27.7       23.6     +4.11 [ +3.57, +4.67]    +1.19  0.00005
+elective/observation       150/ 12687      26.6       22.1     +4.53 [ +4.03, +5.06]    +1.40  0.00005
+
+DONE

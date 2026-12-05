@@ -1,0 +1,14 @@
+[oof-proxy] mortality proxy strict OOF over 60371 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.750 Brier=0.084
+
+==============================================================================
+RESIDUAL SUPPLEMENT  residual_on=True option=B t_dec=24.0 floor=2.0  bed_scale=0.5
+==============================================================================
+  cohort N               = 60371
+  mean FULL LOS (h)      = 88.57
+  mean RESIDUAL LOS (h)  = 65.24
+  bed count B @ beta=0.5 = 84
+
+  PCR-COCO default (30 seeds x 5 sched = 150 obs):
+    CS-4h            =  19.79 +/- 0.39 %
+    throughput       =   2.545 /h
+    critical backlog =    150.4 +/- 2.1 h

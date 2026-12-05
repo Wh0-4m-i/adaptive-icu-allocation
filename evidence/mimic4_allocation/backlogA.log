@@ -1,0 +1,15 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+
+==============================================================================
+RESIDUAL SUPPLEMENT  residual_on=True option=A t_dec=24.0 floor=2.0  bed_scale=0.5
+==============================================================================
+  cohort N               = 53023
+  mean FULL LOS (h)      = 97.96
+  mean RESIDUAL LOS (h)  = 73.96
+  bed count B @ beta=0.5 = 96
+
+  PCR-COCO default (30 seeds x 5 sched = 150 obs):
+    CS-4h            =  19.76 +/- 0.40 %
+    throughput       =   2.576 /h
+    critical backlog =    161.4 +/- 2.0 h

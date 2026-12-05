@@ -1,0 +1,30 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+
+==================================================================================
+MODE=trace (MIMIC-IV, n=53023, LR-AUC=0.733, bed_scale=0.5, slope_scale=1.0, scoring_los=pred(MoE), resample=per-seed)
+family=second_shock_family (5 schedules)  stress=extreme  seeds=30  (=150 runs/policy)
+==================================================================================
+running 1050 sims on 24 workers...
+metric                               pcr_coco   best_base     beats
+critical_served_within_4h_rate    0.198±0.004       0.167   6/6   WIN-all
+recovery_cs_4h_rate               0.045±0.007       0.027   6/6   WIN-all
+post_shift_cs_4h_rate             0.082±0.009       0.052   6/6   WIN-all
+peak_cs_4h_rate                   0.262±0.028       0.181   6/6   WIN-all
+critical_backlog_hours          161.413±2.027     164.367   6/6   WIN-all
+avg_wait_critical                53.351±1.623      53.692   6/6   WIN-all
+critical_served_within_2h_rate    0.183±0.004       0.159   6/6   WIN-all
+deaths_averted_proxy              0.015±0.001       0.015   3/6   lose-some
+avg_patients_per_hour             2.576±0.035       2.588   3/6   lose-some
+served_criticals                260.207±4.352     260.207   5/6   lose-some
+
+TOTAL: pcr_coco beats 53/60 head-to-head comparisons
+
+policy                CS-4h(%)  Thrpt(/h)  Gain(pp)
+acuity_fcfs              16.61      2.549      3.14
+spt                      15.45      2.588      4.30
+utility_only             15.43      2.552      4.33
+fixed_weights            16.72      2.577      3.04
+pcr_first_coco           16.44      2.587      3.32
+mbph                     15.43      2.552      4.33
+pcr_coco (ours)          19.76      2.576        --

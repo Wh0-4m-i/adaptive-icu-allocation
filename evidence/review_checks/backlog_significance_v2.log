@@ -1,0 +1,14 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+[oof-proxy] mortality proxy strict OOF over 53023 stays (folds=[1, 2, 3, 4, 5]): AUROC=0.733 Brier=0.090
+
+======================================================================
+PAIRED SIGNIFICANCE — acuity-exempt ON vs OFF (bed=0.5, n=150 paired obs)
+======================================================================
+CS-4h:    ON=19.76%  OFF=18.94%  diff=+0.82pp
+  paired d=+1.01  permutation p=0.00005 (one-sided, H1: ON>OFF)
+
+Backlog:  ON=161.4h  OFF=216.9h  reduction=25.6%
+  paired d=+2.61  permutation p=0.00005 (one-sided, H1: OFF backlog > ON backlog)
+
+RAW per-seed arrays saved for audit.
+DONE

@@ -1,0 +1,19 @@
+[residual/A] t_dec=24.0h excluded 7348/60371 retained 53023 | acuity before={'stable': 36153, 'critical': 16582, 'serious': 7636} after={'stable': 30202, 'critical': 15767, 'serious': 7054}
+
+=== LOS CEILING bed=0.5 seeds=30 crit_exempt=0 ===
+
+  critical_served_within_4h_rate
+    no_los=   0.196  pred=   0.198 (d_vs_nolos=+0.09)  oracle=   0.199 (d_vs_nolos=+0.12)
+    => LOS-accuracy ceiling: pred captures 78% of oracle's contribution
+
+  avg_patients_per_hour
+    no_los=   2.549  pred=   2.607 (d_vs_nolos=+0.26)  oracle=   2.650 (d_vs_nolos=+0.45)
+    => LOS-accuracy ceiling: pred captures 58% of oracle's contribution
+
+  total_patients_served
+    no_los= 856.573  pred= 875.793 (d_vs_nolos=+0.26)  oracle= 890.273 (d_vs_nolos=+0.45)
+    => LOS-accuracy ceiling: pred captures 58% of oracle's contribution
+
+  served_criticals
+    no_los= 257.293  pred= 263.140 (d_vs_nolos=+0.22)  oracle= 267.420 (d_vs_nolos=+0.37)
+    => LOS-accuracy ceiling: pred captures 59% of oracle's contribution

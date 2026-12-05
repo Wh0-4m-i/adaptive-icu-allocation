@@ -1,0 +1,8 @@
+===== JOB oof_mimic3_rawL1 START Mon Sep 21 15:30:35 UTC 2026 =====
+### [15:30:35] BEGIN A_bedsweep
+### [15:49:04] END   A_bedsweep rc=0
+### [15:49:04] BEGIN B_bedsweep
+### [15:55:25] END   B_bedsweep rc=0
+### [15:55:25] BEGIN AB_confound
+### [15:55:41] END   AB_confound rc=0
+===== JOB oof_mimic3_rawL1 DONE  Mon Sep 21 15:55:41 UTC 2026 =====
